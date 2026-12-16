@@ -21,9 +21,40 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n^2)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (2)
+### Accepted Solutions (3)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-16 12:05:14
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+  int start =0, maxlen =0;
+     public String longestPalindrome(String s) {
+         for(int i=0;i<s.length();i++){
+             expand(i,i,s);
+             expand(i,i+1,s);
+         }
+
+         return s.substring(start,start + maxlen);
+     }
+     void expand(int l,int r,String s){
+         while(l>= 0 && r<s.length() && s.charAt(l) == s.charAt(r)){
+             l--;
+             r++;
+         }
+
+         if(r-l-1 > maxlen){
+             maxlen = r-l-1;
+             start = l+1;
+    }
+  }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-16 11:20:59
 - **Status:** Correct
@@ -58,7 +89,7 @@ class Solution {
 }
 ```
 
-#### Solution 2 (Java)
+#### Solution 3 (Java)
 
 - **Submitted:** 2026-12-16 11:20:13
 - **Status:** Correct
@@ -93,4 +124,4 @@ class Solution {
 }
 ```
 
-*Generated on: 16/12/2026, 11:21:31*
+*Generated on: 16/12/2026, 12:05:40*
